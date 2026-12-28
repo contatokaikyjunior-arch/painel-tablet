@@ -5,7 +5,7 @@ const chave = localStorage.getItem('chave') || '', caixa = document.querySelecto
 let script = '';
 const avisar = t => { caixa.textContent = t; caixa.classList.add('sim'); setTimeout(() => caixa.classList.remove('sim'), 4000); };
 // Busca antes do toque: o Safari só deixa copiar logo depois dele.
-if (chave) fetch('lembretes-scriptable.js', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { script = t.replace('__CHAVE__', chave); });
+if (chave) fetch(b.dataset.script || 'lembretes-scriptable.js', { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(t => { script = t.replace('__CHAVE__', chave); });
 b.onclick = async () => {
   if (!chave) return avisar('Abra esta página pelo código do tablet, em Ajustes.');
   if (!script) return avisar('Ainda carregando. Toque de novo.');

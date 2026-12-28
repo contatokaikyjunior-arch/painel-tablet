@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#14163A">
+<link rel="stylesheet" href="iphone.css">
+<title>Siri no painel</title>
+<style>main{padding-bottom:60px}h1{font-size:38px;max-width:6em;margin:104px 0 34px}li{margin-bottom:30px;list-style:none}li p{margin:6px 0 12px}a.bt{display:inline-flex;align-items:center;color:inherit;text-decoration:none}.bt+.bt{margin-left:6px}#aviso{bottom:28px}</style>
+</head>
+<body>
+<main>
+<svg class="astro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#FF8B66"/><circle cx="37" cy="38" r="10" fill="#D9623F"/><circle cx="64" cy="58" r="13" fill="#D9623F"/><circle cx="38" cy="68" r="6" fill="#D9623F"/></svg>
+<h1>Fale com o painel</h1>
+<ol style="padding:0;margin:0">
+<li><h2>1. Copie o script</h2><p>Ele já sai pronto, com a sua ligação. Não mande para ninguém.</p><button class="bt forte" id="copiar" data-script="siri-scriptable.js">Copiar script</button></li>
+<li><h2>2. Cole no Scriptable</h2><p>Toque em + para criar um script novo, sem mexer no dos Lembretes. Cole tudo e toque no nome, no alto, para chamar de Painel Siri.</p><a class="bt" href="scriptable:///add">Abrir o Scriptable</a></li>
+<li><h2>3. Teste</h2><p>Toque no botão de executar e escreva: o que tenho hoje. Ele responde com as suas tarefas do Trabalho.</p></li>
+<li><h2>4. Crie o atalho</h2><p>No app Atalhos, na aba Atalhos, toque em +. Adicione três ações, nesta ordem:</p><p>Primeira: procure por “entrada” e escolha Solicitar Entrada (em alguns iPhones, Pedir Entrada), do tipo Texto. Na pergunta, escreva: O que você quer?</p><p>Segunda: procure Scriptable, escolha Run Script e o script Painel Siri. Toque na setinha, deixe “Run In App” desligado e, em Texts, escolha a entrada da primeira ação.</p><p>Terceira: procure e escolha “Mostrar Resultado”, com o resultado do Run Script.</p><a class="bt" href="shortcuts://create-shortcut">Abrir o Atalhos</a></li>
+<li><h2>5. Dê o nome Painel</h2><p>É o nome que você vai falar. Diga “E aí Siri, Painel”, espere a pergunta e fale. Para escrever, toque no atalho: dá para colocá-lo na Tela de Início.</p></li>
+</ol>
+<h2 style="margin:44px 0 6px">O que dá para dizer</h2>
+<p>Nome do projeto, contato com 50 pessoas, prioridade alta</p><p>Fiz 20 contatos</p><p>Terminei a vistoria</p><p>Apagar a vistoria</p><p>O que tenho hoje?</p><p>Gastei 30 no mercado</p><p>Recebi 500 de aluguel</p><p>Fiz a academia</p><p>Estudei 40 minutos</p><p>Desfazer</p>
+
+</main>
+<div id="aviso" role="status"></div>
+<script src="lembretes-guia.js"></script>
+</body>
+</html>
