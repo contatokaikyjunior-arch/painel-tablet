@@ -17,7 +17,7 @@ const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 function modelo() {
   return {
     v: 1, rotinas: [], feitos: {}, prioridades: {}, lanc: [], contas: [], metas: [],
-    estudos: [], sessoes: [], metaSemana: 300, timer: null, tarefas: [], apagadas: {}, lembretes: null, marcas: {}, marcasEnviadas: '{}', projetos: [],
+    estudos: [], sessoes: [], metaSemana: 300, timer: null, tarefas: [], apagadas: {}, lembretes: null, metricas: null, marcas: {}, marcasEnviadas: '{}', projetos: [],
   };
 }
 function valido(d) {
