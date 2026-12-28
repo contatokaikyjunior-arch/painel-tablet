@@ -1,8 +1,8 @@
 {
- "telas": 17,
- "sha256": "57e34a47ccdcb0a8f473802513bf6184a525a21306ee89be719f43025864821d",
- "apk": 105,
- "apkSha256": "03ba486e87d983da28e9f74b46981a7234a80a80c082b9cc418f1ff95356f141",
+ "telas": 18,
+ "sha256": "e8390ef504a014dd1a194be12d0b0a5bfef26b32afc9df2ae23cb558eea0f2b4",
+ "apk": 106,
+ "apkSha256": "952b84089eeb5c062e0ac13bfd94d6d15711cb2eab8b4ec0907e991b40ec2f4e",
  "minimo": 101,
- "notas": "Bancos, mensagens, meta, voz e previsão do tempo"
+ "notas": "Mensagens: quantas pessoas esperam e quantas mensagens cada uma mandou, em destaque. O Claude pode escrever ou responder no WhatsApp Business; começa desligado."
 }
