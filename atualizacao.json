@@ -1,8 +1,8 @@
 {
- "telas": 26,
- "sha256": "3dd8c7b9f0b9a67ba2dc5d58492d0c82d893d292239e87ef25625bf9c0d788e8",
- "apk": 114,
- "apkSha256": "8eb99f85cf0a06b7d8c37703a525979c63d5882d49e73c70ed19201ec8ab49cd",
+ "telas": 27,
+ "sha256": "4b1d3f3751b0b3abef6f3897c8faa9c1fbbb5696d882a906146ac57740b4ca14",
+ "apk": 115,
+ "apkSha256": "66c8cb2ad02f42c1bf04bffb57cfdad850bf49030b095c4a91854de35c4c30e5",
  "minimo": 101,
- "notas": "Responda pelo painel mesmo depois de abrir a conversa"
+ "notas": "Envio pelo WhatsApp Web que se destrava e tenta de novo"
 }
