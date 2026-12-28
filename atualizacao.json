@@ -1,8 +1,8 @@
 {
- "telas": 24,
- "sha256": "d1a64ddd47ba8ff3186db518bdca8e05a5064c3f28d649962d84c7c16e0a8fb5",
- "apk": 112,
- "apkSha256": "082b7eb261f3f7d79c98cf89ee6418a11f880b170e295d49ce06bb5f8cfc4107",
+ "telas": 25,
+ "sha256": "01f4a59442809ec7936e453136dce28c4e555fb77018cc9bb0694be1c3b191c9",
+ "apk": 113,
+ "apkSha256": "100af72f817993319e90406d26c491b20b613cc5220ad2c9ea6d5b315e20e3a3",
  "minimo": 101,
- "notas": "O painel acompanha as conversas do WhatsApp, e a tela de Projetos ficou mais fácil de ler"
+ "notas": "Envio de mensagens confirmado na própria conversa, e conversas pessoais fora do Claude"
 }
