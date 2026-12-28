@@ -246,7 +246,7 @@ const Comandos = (() => {
       if (/gast|dinheiro|saldo|receb|conta/.test(n)) return { fala: 'Os valores das finanças ficam só no tablet. Por aqui eu só anoto.' };
       const am = /\bamanha\b/.test(n), alvo = tiraData(f, hoje) || D, p = tiraNome(f, projetos);
       const l = doProjeto(itens, p).filter(t => !t.feito && (alvo > D ? t.prazo === alvo : !t.prazo || t.prazo <= D)).sort(porPri);
-      if (!l.length) return { fala: `Nada em aberto ${p ? 'em ' + p.nome + ' ' : 'no Trabalho '}para ${am ? 'amanhã' : falaDia(alvo, hoje)}.` };
+      if (!l.length) return { fala: `Nada em aberto ${p ? 'em ' + p.nome + ' ' : 'nos Projetos '}para ${am ? 'amanhã' : falaDia(alvo, hoje)}.` };
       const diz = t => t.texto + (t.quant ? ` (${+t.andou || 0} de ${t.quant})` : '');
       if (/\bagora\b|primeir/.test(n)) return { fala: `Agora: ${diz(l[0])}, em ${nomeP(l[0])}.` };
       return { fala: (p ? [p] : projetos).map(q => [q, l.filter(t => t.projeto === q.id)]).filter(x => x[1].length).map(([q, k]) => `${q.nome}: ${junta(k.slice(0, 6).map(diz))}${k.length > 6 ? `, e mais ${k.length - 6}` : ''}.`).join(' ') };

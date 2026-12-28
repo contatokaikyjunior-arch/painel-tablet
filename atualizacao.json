@@ -1,8 +1,8 @@
 {
- "telas": 22,
- "sha256": "d18ee71517bcad99aa1fbd87a5b2f1099e0dfc7e4084bedd607d3411ba785a23",
- "apk": 110,
- "apkSha256": "f3fcb8d016eee15794eb95146f2f350c45ac9e469af739ae21835433d5971f6f",
+ "telas": 23,
+ "sha256": "12110961e599fe1e15dcc8eb3170b08017443d1fc18960546c8afae9c439586a",
+ "apk": 111,
+ "apkSha256": "f6295ff388a332ca6a9defac3c95c01ce55d8203139c0cf92d01ad057629a5c7",
  "minimo": 101,
- "notas": "Na conversa: Gerar com o Claude e Claude, responda. Saíram as respostas prontas"
+ "notas": "Projetos em uma tela só, com etapas e aviso de projeto parado. Áudios do WhatsApp viram texto"
 }
