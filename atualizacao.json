@@ -1,8 +1,8 @@
 {
- "telas": 25,
- "sha256": "01f4a59442809ec7936e453136dce28c4e555fb77018cc9bb0694be1c3b191c9",
- "apk": 113,
- "apkSha256": "100af72f817993319e90406d26c491b20b613cc5220ad2c9ea6d5b315e20e3a3",
+ "telas": 26,
+ "sha256": "3dd8c7b9f0b9a67ba2dc5d58492d0c82d893d292239e87ef25625bf9c0d788e8",
+ "apk": 114,
+ "apkSha256": "8eb99f85cf0a06b7d8c37703a525979c63d5882d49e73c70ed19201ec8ab49cd",
  "minimo": 101,
- "notas": "Envio de mensagens confirmado na própria conversa, e conversas pessoais fora do Claude"
+ "notas": "Responda pelo painel mesmo depois de abrir a conversa"
 }
