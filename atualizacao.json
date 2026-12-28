@@ -1,8 +1,8 @@
 {
- "telas": 21,
- "sha256": "07be2f4502aad26da8ac1a2093356fbdf3d3c03668c1867aa916739f016abe79",
- "apk": 109,
- "apkSha256": "ffb095922ee28f3df8066c1eb6c9eb420cd440ba026f88fd24b83a4a7d668a6c",
+ "telas": 22,
+ "sha256": "d18ee71517bcad99aa1fbd87a5b2f1099e0dfc7e4084bedd607d3411ba785a23",
+ "apk": 110,
+ "apkSha256": "f3fcb8d016eee15794eb95146f2f350c45ac9e469af739ae21835433d5971f6f",
  "minimo": 101,
- "notas": "Claude por projeto, separação entre WhatsApp e e-mails, e aviso quando as mensagens param de chegar"
+ "notas": "Na conversa: Gerar com o Claude e Claude, responda. Saíram as respostas prontas"
 }
