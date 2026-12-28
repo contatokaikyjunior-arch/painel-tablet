@@ -1,8 +1,8 @@
 {
- "telas": 12,
- "sha256": "57101d7a9012161e0ae423e3d1053ea43ed8ba4b1465a91d044ce1796f124360",
+ "telas": 13,
+ "sha256": "f2607cc76d96244aa30c3c33fd75bdce3e6ee49591a5ba322a8643b6e96ffaf6",
  "apk": 104,
- "apkSha256": "4425d9855a23811e57374ec837104585f5801f76a896a169839d14088a4eb908",
+ "apkSha256": "639bec79a0da60a92c3d58bf119688f5fdf9bb7381b1c80a219292570cb0e358",
  "minimo": 101,
- "notas": "Trabalho por projeto e atualização sem navegador"
+ "notas": "apagar tarefas e prioridades em Trabalho"
 }

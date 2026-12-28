@@ -88,7 +88,11 @@ function degrau(q, p) {
 }
 const degraus = t => { const q = +t.quant, p = +t.passo, l = []; for (let i = p; i < q; i += p) l.push(i); return [...l, q]; };
 // o que não foi feito passa para o dia seguinte; o que foi feito some na virada do dia
-const doDia = p => itensDe(p).filter(t => t.feito ? dia(new Date(t.feito)) === dia() : !t.prazo || t.prazo <= dia());
+// ordem: o que já foi feito, depois por prioridade (1 alta, vazio normal, 3 baixa)
+const PRI = [['1', 'Alta'], ['2', 'Normal'], ['3', 'Baixa']];
+const porPri = (x, y) => (x.pri || 2) - (y.pri || 2) || porCriado(x, y);
+const doDia = p => itensDe(p).filter(t => t.feito ? dia(new Date(t.feito)) === dia() : !t.prazo || t.prazo <= dia())
+  .sort((x, y) => !x.feito - !y.feito || (x.feito ? x.feito.localeCompare(y.feito) : porPri(x, y)));
 
 // contas a pagar: "paga" é ter um lançamento ligado à conta naquele mês
 const paga = (c, ym) => E.lanc.find(l => l.conta === c.id && l.ref === ym);
