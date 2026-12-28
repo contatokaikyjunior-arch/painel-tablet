@@ -1,7 +1,8 @@
 {
- "telas": 11,
- "sha256": "643fc5cf84d5ba09e22067136d1e4b3555a7927c24004760aa847339fa0a55ac",
- "apk": 103,
+ "telas": 12,
+ "sha256": "57101d7a9012161e0ae423e3d1053ea43ed8ba4b1465a91d044ce1796f124360",
+ "apk": 104,
+ "apkSha256": "4425d9855a23811e57374ec837104585f5801f76a896a169839d14088a4eb908",
  "minimo": 101,
- "notas": "tarefas com quantidade em Trabalho"
+ "notas": "Trabalho por projeto e atualização sem navegador"
 }
