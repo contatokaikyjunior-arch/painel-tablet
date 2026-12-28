@@ -18,7 +18,7 @@ function modelo() {
   return {
     v: 1, rotinas: [], feitos: {}, prioridades: {}, lanc: [], contas: [], metas: [],
     estudos: [], sessoes: [], metaSemana: 300, timer: null, tarefas: [], apagadas: {}, trabalho: { tarefas: [], apagadas: {} }, lembretes: null, metricas: null, ytTotais: {}, ytCanal: '', marcas: {}, marcasEnviadas: '{}', comandos: {}, nomesEnviados: '', projetos: [],
-    banco: null, bancoCats: {}, bancoMarcas: {}, cidade: null, agenda: null, meta: null, respostas: null, retomar: [], claudeBase: null,
+    banco: null, bancoCats: {}, bancoMarcas: {}, cidade: null, agenda: null, meta: null, respostas: null, retomar: [],
   };
 }
 function valido(d) {
@@ -32,7 +32,7 @@ function valido(d) {
   if (!d.trabalho || !Array.isArray(d.trabalho.tarefas) || !d.trabalho.apagadas) return null;
   if (d.banco && !['itens', 'contas', 'fora'].every(k => Array.isArray(d.banco[k]))) d.banco = null;
   if (d.meta && !Array.isArray(d.meta.projetos)) d.meta = null;
-  if (d.claudeBase && typeof d.claudeBase !== 'object') d.claudeBase = null;
+  delete d.claudeBase; // era do app 1.6 e 1.7
   if (d.respostas && !Array.isArray(d.respostas)) d.respostas = null;
   if (d.agenda && !Array.isArray(d.agenda.itens)) d.agenda = null;
   if (d.projetos.some(p => !Array.isArray(p.etapas)) || d.rotinas.some(r => !Array.isArray(r.dias))) return null;

@@ -1,8 +1,8 @@
 {
- "telas": 19,
- "sha256": "766f6b6c8d44d3f78415ac6a75953ba5cfcd443e78fa8e7793558a21e312c936",
- "apk": 107,
- "apkSha256": "ddf8eb4e585caf14add048a2a1e6a3fd41de0f9ec86466c0348f583cbc50ec4c",
+ "telas": 20,
+ "sha256": "ebfb18be5c262531d169b3eb2445f457e5bd554e7cd3aa1d388aee44bb7ac66f",
+ "apk": 108,
+ "apkSha256": "cb1f8e82414860da496db3118f3e586b2fdf3fb9b6580c9e1cdb0416e074f2dd",
  "minimo": 101,
- "notas": "O Claude escreve as respostas do WhatsApp pelo app dele, com a sua conta e sem custo a mais. A opção paga saiu."
+ "notas": "O Claude lê a conversa do WhatsApp, descobre o projeto e responde, sem sair do painel"
 }
