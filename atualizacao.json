@@ -1,8 +1,8 @@
 {
- "telas": 15,
- "sha256": "a6fa601db4037aede74eb8ffa52ef392ac287b825f9c53a3f74dbc5bd87ee51a",
+ "telas": 16,
+ "sha256": "257984f37354dcac704677273963208534fc00b0d648a2c4c850e6d561a9a89c",
  "apk": 104,
  "apkSha256": "639bec79a0da60a92c3d58bf119688f5fdf9bb7381b1c80a219292570cb0e358",
  "minimo": 101,
- "notas": "Visual novo, estilo Jarvis"
+ "notas": "Menu em volta do núcleo"
 }
