@@ -1,8 +1,8 @@
 {
- "telas": 20,
- "sha256": "ebfb18be5c262531d169b3eb2445f457e5bd554e7cd3aa1d388aee44bb7ac66f",
- "apk": 108,
- "apkSha256": "cb1f8e82414860da496db3118f3e586b2fdf3fb9b6580c9e1cdb0416e074f2dd",
+ "telas": 21,
+ "sha256": "07be2f4502aad26da8ac1a2093356fbdf3d3c03668c1867aa916739f016abe79",
+ "apk": 109,
+ "apkSha256": "ffb095922ee28f3df8066c1eb6c9eb420cd440ba026f88fd24b83a4a7d668a6c",
  "minimo": 101,
- "notas": "O Claude lê a conversa do WhatsApp, descobre o projeto e responde, sem sair do painel"
+ "notas": "Claude por projeto, separação entre WhatsApp e e-mails, e aviso quando as mensagens param de chegar"
 }
