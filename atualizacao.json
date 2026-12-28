@@ -1,8 +1,8 @@
 {
- "telas": 18,
- "sha256": "e8390ef504a014dd1a194be12d0b0a5bfef26b32afc9df2ae23cb558eea0f2b4",
- "apk": 106,
- "apkSha256": "952b84089eeb5c062e0ac13bfd94d6d15711cb2eab8b4ec0907e991b40ec2f4e",
+ "telas": 19,
+ "sha256": "766f6b6c8d44d3f78415ac6a75953ba5cfcd443e78fa8e7793558a21e312c936",
+ "apk": 107,
+ "apkSha256": "ddf8eb4e585caf14add048a2a1e6a3fd41de0f9ec86466c0348f583cbc50ec4c",
  "minimo": 101,
- "notas": "Mensagens: quantas pessoas esperam e quantas mensagens cada uma mandou, em destaque. O Claude pode escrever ou responder no WhatsApp Business; começa desligado."
+ "notas": "O Claude escreve as respostas do WhatsApp pelo app dele, com a sua conta e sem custo a mais. A opção paga saiu."
 }
