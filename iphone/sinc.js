@@ -1,9 +1,8 @@
 'use strict';
-// Lista única de tarefas. O mesmo arquivo roda no tablet e no iPhone.
+// Listas guardadas no repositório de dados. O mesmo arquivo roda no tablet e no iPhone.
 // Em cada tarefa vale a mudança mais recente (campo "em").
-const Sinc = (() => {
-  const ARQ = 'tarefas.json', CAMPOS = ['texto', 'prazo', 'feito'];
-  const limpa = t => ({ id: String(t.id), texto: String(t.texto || ''), prazo: t.prazo || '', feito: t.feito || '', em: +t.em || 0 });
+const fazerSinc = (ARQ, CAMPOS) => {
+  const limpa = t => ({ id: String(t.id), ...Object.fromEntries(CAMPOS.map(c => [c, String(t[c] || '')])), em: +t.em || 0 });
   const ordem = o => JSON.stringify({ v: 1, tarefas: o.tarefas.map(limpa).sort((a, b) => a.id < b.id ? -1 : 1), apagadas: Object.fromEntries(Object.entries(o.apagadas || {}).sort(([a], [b]) => a < b ? -1 : 1)) });
 
   function juntar(a, b) {
@@ -96,4 +95,7 @@ const Sinc = (() => {
     return { agora, logo };
   }
   return { juntar, carimbar, foto, criar, ordem, b64, txt };
-})();
+};
+const Sinc = fazerSinc('tarefas.json', ['texto', 'prazo', 'feito']);
+// Trabalho: projetos (tipo "projeto") e o que fazer em cada um (projeto = id dele), na mesma lista.
+const SincTrab = fazerSinc('trabalho.json', ['tipo', 'projeto', 'texto', 'prazo', 'feito', 'criado']);

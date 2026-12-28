@@ -17,7 +17,7 @@ const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 function modelo() {
   return {
     v: 1, rotinas: [], feitos: {}, prioridades: {}, lanc: [], contas: [], metas: [],
-    estudos: [], sessoes: [], metaSemana: 300, timer: null, tarefas: [], apagadas: {}, lembretes: null, metricas: null, marcas: {}, marcasEnviadas: '{}', projetos: [],
+    estudos: [], sessoes: [], metaSemana: 300, timer: null, tarefas: [], apagadas: {}, trabalho: { tarefas: [], apagadas: {} }, lembretes: null, metricas: null, ytTotais: {}, ytCanal: '', marcas: {}, marcasEnviadas: '{}', projetos: [],
   };
 }
 function valido(d) {
@@ -28,6 +28,7 @@ function valido(d) {
     if (Array.isArray(m[k]) && (!Array.isArray(d[k]) || d[k].some(x => !x || typeof x !== 'object'))) return null;
   }
   for (const k of ['feitos', 'prioridades', 'apagadas', 'marcas']) if (!d[k] || typeof d[k] !== 'object') return null;
+  if (!d.trabalho || !Array.isArray(d.trabalho.tarefas) || !d.trabalho.apagadas) return null;
   if (d.projetos.some(p => !Array.isArray(p.etapas)) || d.rotinas.some(r => !Array.isArray(r.dias))) return null;
   return d;
 }
@@ -41,11 +42,12 @@ function carregar() {
   try { E = valido(JSON.parse(s)); } catch (e) { E = null; }
   // Arquivo ilegível: mostra um painel vazio, mas não grava por cima do original.
   if (!E) { leituraFalhou = true; E = modelo(); }
-  Sinc.foto(E);
+  Sinc.foto(E); SincTrab.foto(E.trabalho);
 }
 function gravar() {
   if (leituraFalhou) return false;
   if (Sinc.carimbar(E) && window.painelTarefasMudaram) painelTarefasMudaram();
+  if (SincTrab.carimbar(E.trabalho) && window.painelTrabalhoMudou) painelTrabalhoMudou();
   const s = JSON.stringify(E);
   try { if (T) return T.gravar(s); localStorage.setItem('painel', s); return true; } catch (e) { return false; }
 }
@@ -69,10 +71,17 @@ function sequencia(r) {
 const lembretes = () => E.lembretes ? E.lembretes.itens.filter(x => !(E.marcas[x.id] > E.lembretes.visto)).map(x => ({ ...x, lem: true, feito: '' })) : [];
 // prioridades vindas do iPhone: 1 é a mais alta; empate vai pelo prazo
 const prioridadesLemb = () => lembretes().filter(x => x.prio).sort((x, y) => x.prio - y.prio || (x.prazo || '9').localeCompare(y.prazo || '9') || x.hora.localeCompare(y.hora));
-// sinalizados são anotações: saem de Trabalho, mas os que têm prazo continuam em Próximos 7 dias
+// sinalizados são anotações: os que têm prazo aparecem também em Próximos 7 dias
 const anotacoes = () => lembretes().filter(x => x.sinal).sort((x, y) => (x.prazo || '9').localeCompare(y.prazo || '9') || x.texto.localeCompare(y.texto));
 const tarefasAbertas = () => [...E.tarefas.filter(t => !t.feito), ...lembretes()];
 const ordemPrazo = (x, y) => ((x.prazo || '') + (x.hora || '')).localeCompare((y.prazo || '') + (y.hora || ''));
+
+// trabalho do dia
+const porCriado = (x, y) => (+x.criado || 0) - (+y.criado || 0) || (x.id < y.id ? -1 : 1);
+const frentes = () => E.trabalho.tarefas.filter(t => t.tipo === 'projeto').sort(porCriado);
+const itensDe = p => E.trabalho.tarefas.filter(t => t.tipo !== 'projeto' && t.projeto === p.id).sort(porCriado);
+// o que não foi feito passa para o dia seguinte; o que foi feito some na virada do dia
+const doDia = p => itensDe(p).filter(t => t.feito ? dia(new Date(t.feito)) === dia() : !t.prazo || t.prazo <= dia());
 
 // contas a pagar: "paga" é ter um lançamento ligado à conta naquele mês
 const paga = (c, ym) => E.lanc.find(l => l.conta === c.id && l.ref === ym);
