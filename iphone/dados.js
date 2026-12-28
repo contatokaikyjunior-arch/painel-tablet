@@ -80,6 +80,13 @@ const ordemPrazo = (x, y) => ((x.prazo || '') + (x.hora || '')).localeCompare((y
 const porCriado = (x, y) => (+x.criado || 0) - (+y.criado || 0) || (x.id < y.id ? -1 : 1);
 const frentes = () => E.trabalho.tarefas.filter(t => t.tipo === 'projeto').sort(porCriado);
 const itensDe = p => E.trabalho.tarefas.filter(t => t.tipo !== 'projeto' && t.projeto === p.id).sort(porCriado);
+// quantidade: sobe em até 10 degraus; sem degrau escolhido, usa um número redondo
+function degrau(q, p) {
+  if (p > 0 && p <= q && q / p <= 10) return p;
+  if (q <= 10) return 1;
+  for (let b = 1; ; b *= 10) for (const n of [1, 2, 5]) if (q / (n * b) <= 5) return n * b;
+}
+const degraus = t => { const q = +t.quant, p = +t.passo, l = []; for (let i = p; i < q; i += p) l.push(i); return [...l, q]; };
 // o que não foi feito passa para o dia seguinte; o que foi feito some na virada do dia
 const doDia = p => itensDe(p).filter(t => t.feito ? dia(new Date(t.feito)) === dia() : !t.prazo || t.prazo <= dia());
 

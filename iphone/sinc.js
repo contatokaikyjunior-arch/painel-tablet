@@ -98,4 +98,4 @@ const fazerSinc = (ARQ, CAMPOS) => {
 };
 const Sinc = fazerSinc('tarefas.json', ['texto', 'prazo', 'feito']);
 // Trabalho: projetos (tipo "projeto") e o que fazer em cada um (projeto = id dele), na mesma lista.
-const SincTrab = fazerSinc('trabalho.json', ['tipo', 'projeto', 'texto', 'prazo', 'feito', 'criado']);
+const SincTrab = fazerSinc('trabalho.json', ['tipo', 'projeto', 'texto', 'prazo', 'feito', 'criado', 'quant', 'passo', 'andou']);

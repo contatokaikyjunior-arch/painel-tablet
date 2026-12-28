@@ -1,7 +1,7 @@
 {
- "telas": 10,
- "sha256": "fe2dd66ba3f97a18ee7cf11f3e3d480145fd38592c4a387741b5b5f13d2254f4",
+ "telas": 11,
+ "sha256": "643fc5cf84d5ba09e22067136d1e4b3555a7927c24004760aa847339fa0a55ac",
  "apk": 103,
  "minimo": 101,
- "notas": "Trabalho por projeto e métricas direto das redes"
+ "notas": "tarefas com quantidade em Trabalho"
 }
