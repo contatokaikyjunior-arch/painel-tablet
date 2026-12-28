@@ -1,8 +1,8 @@
 {
- "telas": 27,
- "sha256": "4b1d3f3751b0b3abef6f3897c8faa9c1fbbb5696d882a906146ac57740b4ca14",
- "apk": 115,
- "apkSha256": "66c8cb2ad02f42c1bf04bffb57cfdad850bf49030b095c4a91854de35c4c30e5",
+ "telas": 28,
+ "sha256": "91b6eff7575b85e46810aaeb989a43e44878295f6f221ca6a317eabe56a96092",
+ "apk": 116,
+ "apkSha256": "f7ece263e52b7f73458264e99d1f97f316df0fd9bbdd8d8c0515e2f04988ebc2",
  "minimo": 101,
- "notas": "Envio pelo WhatsApp Web que se destrava e tenta de novo"
+ "notas": "Claude, responda insiste até enviar e diz o motivo quando não consegue"
 }
