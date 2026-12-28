@@ -67,6 +67,8 @@ function sequencia(r) {
 
 // Lembretes do iPhone: só leitura, menos a marca de feito, que o iPhone aplica quando sincroniza.
 const lembretes = () => E.lembretes ? E.lembretes.itens.filter(x => !(E.marcas[x.id] > E.lembretes.visto)).map(x => ({ ...x, lem: true, feito: '' })) : [];
+// prioridades vindas do iPhone: primeiro as sinalizadas, depois por prioridade (1 é a mais alta) e prazo
+const prioridadesLemb = () => lembretes().filter(x => x.sinal || x.prio).sort((x, y) => (y.sinal ? 1 : 0) - (x.sinal ? 1 : 0) || (x.prio || 10) - (y.prio || 10) || (x.prazo || '9').localeCompare(y.prazo || '9') || x.hora.localeCompare(y.hora));
 const tarefasAbertas = () => [...E.tarefas.filter(t => !t.feito), ...lembretes()];
 const ordemPrazo = (x, y) => ((x.prazo || '') + (x.hora || '')).localeCompare((y.prazo || '') + (y.hora || ''));
 

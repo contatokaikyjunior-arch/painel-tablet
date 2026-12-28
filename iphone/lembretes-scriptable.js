@@ -22,10 +22,20 @@ async function ler(arquivo) {
   return { sha: m.sha, dados };
 }
 const p2 = n => String(n).padStart(2, "0");
-function item(r) {
+// A Apple não mostra a bandeirinha ao Scriptable. O Atalhos manda os títulos sinalizados, e o widget usa os últimos recebidos.
+function sinalizados() {
+  if (!config.runsInWidget && !config.runsInApp) {
+    const p = args.shortcutParameter;
+    const nomes = [...(args.plainTexts || []), ...(Array.isArray(p) ? p : [p])].filter(x => typeof x === "string").flatMap(x => x.split("\n")).map(x => x.trim()).filter(Boolean);
+    Keychain.set("painel-sinal", JSON.stringify(nomes));
+  }
+  return new Set(Keychain.contains("painel-sinal") ? JSON.parse(Keychain.get("painel-sinal")) : []);
+}
+function item(r, sinal) {
   const d = r.dueDate;
   return {
     id: r.identifier, texto: r.title || "", lista: r.calendar ? r.calendar.title : "",
+    prio: r.priority || 0, sinal: sinal.has((r.title || "").trim()),
     prazo: d ? `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}` : "",
     hora: d && r.dueDateIncludesTime ? `${p2(d.getHours())}:${p2(d.getMinutes())}` : "",
   };
@@ -45,11 +55,12 @@ async function sincronizar() {
     Keychain.set("painel-visto", String(visto));
   }
   if (mudou) abertos = await Reminder.allIncomplete();
-  const itens = abertos.map(item).sort((a, b) => (a.id < b.id ? -1 : 1));
-  const igual = JSON.stringify(enviado.dados.itens) === JSON.stringify(itens) && enviado.dados.visto === visto;
+  const sinal = sinalizados();
+  const itens = abertos.map(r => item(r, sinal)).sort((a, b) => (a.id < b.id ? -1 : 1));
+  const igual = JSON.stringify(enviado.dados.itens) === JSON.stringify(itens) && enviado.dados.visto === visto && enviado.dados.pri === 1;
   // Sem mudança, só confirma de meia em meia hora que o iPhone continua enviando.
   if (igual && Date.now() - enviado.dados.em < 30 * 60000) return itens.length;
-  const corpo = { message: "Lembretes", content: Data.fromString(JSON.stringify({ v: 1, em: Date.now(), visto, itens })).toBase64String() };
+  const corpo = { message: "Lembretes", content: Data.fromString(JSON.stringify({ v: 1, pri: 1, em: Date.now(), visto, itens })).toBase64String() };
   if (enviado.sha) corpo.sha = enviado.sha;
   const g = await pedir("PUT", "lembretes.json", corpo);
   // 409: o widget e a automação enviaram juntos. O outro envio já resolveu.
