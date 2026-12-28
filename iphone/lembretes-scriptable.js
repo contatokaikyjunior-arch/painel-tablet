@@ -32,10 +32,10 @@ function sinalizados() {
   return new Set(Keychain.contains("painel-sinal") ? JSON.parse(Keychain.get("painel-sinal")) : []);
 }
 function item(r, sinal) {
-  const d = r.dueDate;
+  const d = r.dueDate, sinalizado = sinal.has((r.title || "").trim());
   return {
     id: r.identifier, texto: r.title || "", lista: r.calendar ? r.calendar.title : "",
-    prio: r.priority || 0, sinal: sinal.has((r.title || "").trim()),
+    prio: r.priority || 0, sinal: sinalizado, notas: sinalizado ? r.notes || "" : "",
     prazo: d ? `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}` : "",
     hora: d && r.dueDateIncludesTime ? `${p2(d.getHours())}:${p2(d.getMinutes())}` : "",
   };
