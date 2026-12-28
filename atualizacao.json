@@ -1,7 +1,7 @@
 {
- "telas": 4,
- "sha256": "e86e4aadf7e37002d81bc88ed9e04026358e72f622d22335146ba96300739cff",
+ "telas": 5,
+ "sha256": "0a854e832db55c170d4efd897914e7ed6a0caa8543dc49a54baf2389e014ccaa",
  "apk": 102,
  "minimo": 101,
- "notas": "tarefas ligadas ao iPhone"
+ "notas": "Lembretes do iPhone como lista de tarefas"
 }

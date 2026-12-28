@@ -95,5 +95,5 @@ const Sinc = (() => {
     const logo = () => { clearTimeout(relogio); relogio = setTimeout(() => agora(), 1200); };
     return { agora, logo };
   }
-  return { juntar, carimbar, foto, criar, ordem };
+  return { juntar, carimbar, foto, criar, ordem, b64, txt };
 })();

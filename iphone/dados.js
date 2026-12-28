@@ -17,7 +17,7 @@ const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
 function modelo() {
   return {
     v: 1, rotinas: [], feitos: {}, prioridades: {}, lanc: [], contas: [], metas: [],
-    estudos: [], sessoes: [], metaSemana: 300, timer: null, tarefas: [], apagadas: {}, projetos: [],
+    estudos: [], sessoes: [], metaSemana: 300, timer: null, tarefas: [], apagadas: {}, lembretes: null, marcas: {}, marcasEnviadas: '{}', projetos: [],
   };
 }
 function valido(d) {
@@ -27,7 +27,7 @@ function valido(d) {
     if (!(k in d)) d[k] = m[k];
     if (Array.isArray(m[k]) && (!Array.isArray(d[k]) || d[k].some(x => !x || typeof x !== 'object'))) return null;
   }
-  for (const k of ['feitos', 'prioridades', 'apagadas']) if (!d[k] || typeof d[k] !== 'object') return null;
+  for (const k of ['feitos', 'prioridades', 'apagadas', 'marcas']) if (!d[k] || typeof d[k] !== 'object') return null;
   if (d.projetos.some(p => !Array.isArray(p.etapas)) || d.rotinas.some(r => !Array.isArray(r.dias))) return null;
   return d;
 }
@@ -64,6 +64,11 @@ function sequencia(r) {
   }
   return n;
 }
+
+// Lembretes do iPhone: só leitura, menos a marca de feito, que o iPhone aplica quando sincroniza.
+const lembretes = () => E.lembretes ? E.lembretes.itens.filter(x => !(E.marcas[x.id] > E.lembretes.visto)).map(x => ({ ...x, lem: true, feito: '' })) : [];
+const tarefasAbertas = () => [...E.tarefas.filter(t => !t.feito), ...lembretes()];
+const ordemPrazo = (x, y) => ((x.prazo || '') + (x.hora || '')).localeCompare((y.prazo || '') + (y.hora || ''));
 
 // contas a pagar: "paga" é ter um lançamento ligado à conta naquele mês
 const paga = (c, ym) => E.lanc.find(l => l.conta === c.id && l.ref === ym);
