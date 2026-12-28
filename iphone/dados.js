@@ -1,0 +1,98 @@
+'use strict';
+// Dados, datas e contas. Nada aqui mexe na tela.
+const T = window.Tablet || null; // ponte com o Android; fora do tablet, usa o navegador
+const id = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const p2 = n => String(n).padStart(2, '0');
+const dia = (d = new Date()) => `${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}`;
+const deDia = s => { const [a, m, d] = s.split('-').map(Number); return new Date(a, m - 1, d); };
+const somaDias = (s, n) => { const d = deDia(s); d.setDate(d.getDate() + n); return dia(d); };
+const somaMes = (ym, n) => { const [a, m] = ym.split('-').map(Number); return dia(new Date(a, m - 1 + n, 1)).slice(0, 7); };
+const distancia = (a, b) => Math.round((deDia(b) - deDia(a)) / 864e5);
+const segunda = s => somaDias(s, -((deDia(s).getDay() + 6) % 7));
+const reais = c => (c < 0 ? '−' : '') + 'R$ ' + (Math.abs(c) / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const tempo = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)}h${m % 60 ? p2(m % 60) : ''}`;
+const soma = (l, f) => l.reduce((a, x) => a + f(x), 0);
+const DIAS = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+
+function modelo() {
+  return {
+    v: 1, rotinas: [], feitos: {}, prioridades: {}, lanc: [], contas: [], metas: [],
+    estudos: [], sessoes: [], metaSemana: 300, timer: null, tarefas: [], apagadas: {}, projetos: [],
+  };
+}
+function valido(d) {
+  const m = modelo();
+  if (!d || d.v !== 1) return null;
+  for (const k in m) {
+    if (!(k in d)) d[k] = m[k];
+    if (Array.isArray(m[k]) && (!Array.isArray(d[k]) || d[k].some(x => !x || typeof x !== 'object'))) return null;
+  }
+  for (const k of ['feitos', 'prioridades', 'apagadas']) if (!d[k] || typeof d[k] !== 'object') return null;
+  if (d.projetos.some(p => !Array.isArray(p.etapas)) || d.rotinas.some(r => !Array.isArray(r.dias))) return null;
+  return d;
+}
+
+let E = null;          // estado
+let leituraFalhou = false;
+function carregar() {
+  let s = '';
+  try { s = T ? T.ler() : localStorage.getItem('painel') || ''; } catch (e) { s = 'ERRO'; }
+  if (!s) { E = modelo(); gravar(); return; }
+  try { E = valido(JSON.parse(s)); } catch (e) { E = null; }
+  // Arquivo ilegível: mostra um painel vazio, mas não grava por cima do original.
+  if (!E) { leituraFalhou = true; E = modelo(); }
+  Sinc.foto(E);
+}
+function gravar() {
+  if (leituraFalhou) return false;
+  if (Sinc.carimbar(E) && window.painelTarefasMudaram) painelTarefasMudaram();
+  const s = JSON.stringify(E);
+  try { if (T) return T.gravar(s); localStorage.setItem('painel', s); return true; } catch (e) { return false; }
+}
+
+// rotinas
+const rotinasDe = d => E.rotinas.filter(r => r.dias.includes(deDia(d).getDay())).sort((a, b) => a.hora.localeCompare(b.hora));
+const fez = (r, d) => (E.feitos[d] || []).includes(r.id);
+function sequencia(r) {
+  if (!r.dias.length) return 0;
+  let d = dia(), n = 0;
+  if (!fez(r, d)) d = somaDias(d, -1); // hoje ainda não quebra a sequência
+  for (let i = 0; i < 3660; i++, d = somaDias(d, -1)) {
+    if (!r.dias.includes(deDia(d).getDay())) continue;
+    if (!fez(r, d)) break;
+    n++;
+  }
+  return n;
+}
+
+// contas a pagar: "paga" é ter um lançamento ligado à conta naquele mês
+const paga = (c, ym) => E.lanc.find(l => l.conta === c.id && l.ref === ym);
+function vence(c, ym) {
+  const ini = c.data.slice(0, 7);
+  if (!c.mensal) return ym === ini ? c.data : null;
+  if (ym < ini) return null;
+  const [a, m] = ym.split('-').map(Number);
+  return `${ym}-${p2(Math.min(+c.data.slice(8), new Date(a, m, 0).getDate()))}`;
+}
+function contasAbertas(ate) {
+  const l = [];
+  for (const c of E.contas)
+    for (let ym = c.data.slice(0, 7); ym <= ate.slice(0, 7); ym = somaMes(ym, 1)) {
+      const d = vence(c, ym);
+      if (d && d <= ate && !paga(c, ym)) l.push({ c, ym, d });
+      if (!c.mensal) break;
+    }
+  return l.sort((a, b) => a.d.localeCompare(b.d));
+}
+const doMes = ym => E.lanc.filter(l => l.data.startsWith(ym));
+const sobra = ym => soma(doMes(ym), l => l.tipo === 'entrada' ? l.valor : -l.valor);
+
+function prazo(d) {
+  const n = distancia(dia(), d);
+  if (n < -1) return `atrasou ${-n} dias`;
+  if (n === -1) return 'era ontem';
+  if (n === 0) return 'hoje';
+  if (n === 1) return 'amanhã';
+  if (n < 7) return deDia(d).toLocaleDateString('pt-BR', { weekday: 'long' });
+  return deDia(d).toLocaleDateString('pt-BR', { day: 'numeric', month: 'short' });
+}
