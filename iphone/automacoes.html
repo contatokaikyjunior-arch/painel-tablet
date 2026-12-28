@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#14163A">
+<link rel="stylesheet" href="iphone.css">
+<title>Automações do painel</title>
+<style>main{padding-bottom:60px}h1{font-size:38px;max-width:6em;margin:104px 0 34px}li{margin-bottom:30px;list-style:none}li p{margin:6px 0 12px}a.bt{display:inline-flex;align-items:center;color:inherit;text-decoration:none}.bt+.bt{margin-left:6px}#aviso{bottom:28px}</style>
+</head>
+<body>
+<main>
+<svg class="astro" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="#3ECF9A"/><circle cx="37" cy="38" r="10" fill="#1F9F72"/><circle cx="64" cy="58" r="13" fill="#1F9F72"/><circle cx="38" cy="68" r="6" fill="#1F9F72"/></svg>
+<h1>Sem digitar nada</h1>
+<p>O iPhone avisa o painel sozinho quando algo acontece. Faça só as que forem úteis: cada uma leva uns dois minutos e é feita uma vez.</p>
+<p>Antes, o atalho Painel, da Siri, precisa estar funcionando. As automações usam o mesmo script.</p>
+<h2 style="margin:44px 0 6px">Como criar qualquer uma</h2>
+<ol style="padding:0;margin:0">
+<li><h2>1. Abra as automações</h2><p>No app Atalhos, toque em Automação, embaixo, e depois em +.</p><a class="bt" href="shortcuts://create-automation">Abrir o Atalhos</a></li>
+<li><h2>2. Escolha quando</h2><p>É o gatilho de cada item da lista abaixo. Marque Executar Imediatamente e desligue Notificar ao Executar.</p></li>
+<li><h2>3. Diga o que fazer</h2><p>Escolha Nova Automação em Branco e adicione duas ações. Primeira: Texto, com a frase do item. Segunda: Run Script, do Scriptable, com o script Painel Siri e, em Texts, o Texto da primeira ação. Deixe “Run In App” desligado.</p></li>
+</ol>
+<h2 style="margin:44px 0 6px">As que valem a pena</h2>
+<ol style="padding:0;margin:0">
+<li><h2>Agenda no tablet</h2><p>Quando: Hora do Dia, 6h, todos os dias.</p><p>Frase: <b>sincronizar</b></p><p>Rode o script Painel Siri uma vez no Scriptable com essa frase, para o iPhone pedir a permissão do Calendário. O que estiver nele aparece na tela inicial, também o do Google, se a conta estiver no iPhone.</p></li>
+<li><h2>Compra por aproximação</h2><p>Quando: Transação (ou Carteira). Escolha os seus cartões.</p><p>Frase: <b>compra</b> [Valor] <b>em</b> [Estabelecimento]</p><p>Os colchetes são variáveis: segure o campo, toque em Entrada do Atalho e escolha Valor; repita e escolha Estabelecimento. Vale só para pagamentos com o Apple Pay na maquininha. Pix e compra pela internet chegam pelos bancos. Se os dois registrarem a mesma compra, o painel conta uma vez.</p></li>
+<li><h2>Tempo de estudo</h2><p>Quando: App, escolha o app em que você estuda ou lê, com É Aberto marcado.</p><p>Frase: <b>comecei a estudar</b> e o nome que está no painel</p><p>Crie outra igual, com É Fechado marcado e a frase <b>parei de estudar</b>. O tempo entra sozinho.</p></li>
+<li><h2>Rotina feita</h2><p>Quando: Treino, com Termina marcado, ou Chegar a um lugar.</p><p>Frase: <b>fiz</b> e o nome da rotina que está no painel</p></li>
+</ol>
+</main>
+<div id="aviso" role="status"></div>
+</body>
+</html>

@@ -1,8 +1,8 @@
 {
- "telas": 16,
- "sha256": "257984f37354dcac704677273963208534fc00b0d648a2c4c850e6d561a9a89c",
- "apk": 104,
- "apkSha256": "639bec79a0da60a92c3d58bf119688f5fdf9bb7381b1c80a219292570cb0e358",
+ "telas": 17,
+ "sha256": "57e34a47ccdcb0a8f473802513bf6184a525a21306ee89be719f43025864821d",
+ "apk": 105,
+ "apkSha256": "03ba486e87d983da28e9f74b46981a7234a80a80c082b9cc418f1ff95356f141",
  "minimo": 101,
- "notas": "Menu em volta do núcleo"
+ "notas": "Bancos, mensagens, meta, voz e previsão do tempo"
 }

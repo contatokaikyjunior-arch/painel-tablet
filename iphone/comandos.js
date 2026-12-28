@@ -160,6 +160,19 @@ const Comandos = (() => {
   }
   const reais = c => 'R$ ' + String(Math.floor(c / 100)).replace(/\B(?=(\d{3})+$)/g, '.') + (c % 100 ? ',' + p2(c % 100) : '');
 
+  /* só no tablet, onde estão os valores. fin: {hoje, gastou, entrou, cats, saldo, contas: [{nome, valor, quando}]} */
+  function financas(n, x) {
+    if (/pagar|venc|boleto|quais.*conta|que conta/.test(n)) return x.contas.length ? `Em aberto: ${junta(x.contas.slice(0, 5).map(c => `${c.nome}, ${reais(c.valor)}, ${c.quando}`))}${x.contas.length > 5 ? `, e mais ${x.contas.length - 5}` : ''}.` : 'Nenhuma conta em aberto nos próximos dias.';
+    if (/saldo|no banco|nas contas|quanto (eu )?tenho/.test(n) && x.saldo !== null) return `Você tem ${reais(x.saldo)} nas contas.`;
+    if (/sobr|saldo/.test(n)) return x.entrou >= x.gastou ? `Sobram ${reais(x.entrou - x.gastou)} neste mês.` : `Neste mês saiu ${reais(x.gastou - x.entrou)} a mais do que entrou.`;
+    if (/receb|entrou/.test(n)) return `Entrou ${reais(x.entrou)} neste mês.`;
+    if (/\bhoje\b/.test(n)) return x.hoje ? `Hoje você gastou ${reais(x.hoje)}.` : 'Nenhum gasto hoje.';
+    const c = CATS.map(k => k[0]).find(k => new RegExp('\\b' + plano(k) + '\\b').test(n)) || (CATS.find(k => k[1].test(n.replace(/\bcontas?\b/g, ''))) || [])[0];
+    if (c) return x.cats[c] ? `${reais(x.cats[c])} em ${c} neste mês.` : `Nada em ${c} neste mês.`;
+    const m = Object.entries(x.cats).sort((a, b) => b[1] - a[1])[0];
+    return x.gastou ? `Neste mês saiu ${reais(x.gastou)} e entrou ${reais(x.entrou)}.${m ? ` O maior gasto é ${m[0]}, com ${reais(m[1])}.` : ''}` : 'Nenhum gasto lançado neste mês.';
+  }
+
   const ajuda = p => 'Você pode dizer: ' + (p ? p.nome : 'nome do projeto') + ', contato com 50 pessoas, prioridade alta. Fiz 20 contatos. Terminei a vistoria. Apagar a vistoria. O que tenho hoje? Gastei 30 no mercado. Recebi 500 de aluguel. Fiz a academia. Estudei 40 minutos. Ou: desfazer.';
   const junta = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1];
 
@@ -179,7 +192,7 @@ const Comandos = (() => {
     const comTrab = fala => ({ fala, trab, ultimo: { trab: desf } });
     const comOp = (op, fala) => ({ fala, op: { id: novoId, em: ms, ...op }, ultimo: { op: novoId } });
     const qual = l => ({ fala: `Achei mais de uma: ${junta(l.slice(0, 4).map(x => x.nome))}. Diga o nome mais completo. Não mudei nada.` });
-    const f = new Frase(frase);
+    const f = new Frase(frase), f0 = String(frase).normalize('NFC').trim();
     f.tira(/^(?:oi|ola|ei|por favor|painel)[, ]+/);
     // "Projeto: fiz 10 contatos" vale o mesmo que "fiz 10 contatos em Projeto"
     const g0 = new Frase(f.o), p0 = achaNome(g0, projetos);
@@ -202,10 +215,34 @@ const Comandos = (() => {
       }
       return { fala: 'Desfeito.', trab, ultimo: null };
     }
+    // compra vinda da Carteira do iPhone: valor e loja chegam prontos, sem data nem projeto para procurar
+    let c0 = f0.match(/^(?:cartao|compra|apple pay)[ :]+(-?)(?:R\$|BRL)?\s*([\d.,]+)\s*(?:R\$|BRL)?\s*(?:em|no|na|\||,|:)\s*(.*)$/i);
+    if (c0) {
+      const v = c0[2], fim = v.match(/[.,](\d{1,2})$/), valor = +(v.replace(/[.,]\d{1,2}$/, '').replace(/\D/g, '') || 0) * 100 + (fim ? +fim[1].padEnd(2, '0') : 0);
+      if (!valor || c0[1]) return { fala: 'A compra veio sem valor. Não anotei.' };
+      const desc = maiuscula(c0[3].trim().toLowerCase()).slice(0, 80) || 'Compra no cartão', cat = (CATS.find(c => c[1].test(plano(desc))) || ['Outros'])[0];
+      return comOp({ op: 'lanc', tipo: 'gasto', valor, cat, desc, data: D }, `Gasto de ${reais(valor)}, ${desc}, em ${cat}.`);
+    }
+    /* começo e fim de um estudo, para as automações de abrir e fechar um app */
+    if (/^(comec(ei|ar|ando)|inici(ei|ar|ando)|vou) (a |de )?(ler|estudar|estudo|leitura|lendo|estudando)\b/.test(n)) {
+      f.tira(/^\w+ (?:a |de )?\w+\b/); f.tira(/\b(?:agora|hoje)$/);
+      const es = nomes.estudos || [], l = f.limpa() ? procurar(f.limpa(), es) : es.length === 1 ? es : [];
+      if (l.length > 1) return qual(l);
+      return comOp({ op: 'inicio', item: l[0] ? l[0].id : '' }, `Cronômetro ligado${l[0] ? ' para ' + l[0].nome : ''}.`);
+    }
+    if (/^(parei|par(ar|a)|termin(ei|ar)|encerr(ei|ar)) (de |o |a )?(ler|estudar|estudo|leitura)\b/.test(n)) return comOp({ op: 'fim' }, 'Cronômetro parado. O tempo entra nos Estudos.');
+    /* conta a pagar pelo nome, sem dizer o valor */
+    if (/^(?:eu )?(?:ja )?paguei\b/.test(n) && !/\d/.test(n)) {
+      const g = new Frase(f.o); g.tira(/^(?:eu )?(?:ja )?paguei\b/); g.tira(/^ ?(?:a |o )?(?:conta |boleto |fatura )?(?:de |do |da )?/);
+      const l = procurar(g.limpa(), nomes.contas || []);
+      if (l.length > 1) return qual(l);
+      if (l[0]) return comOp({ op: 'pagar', item: l[0].id, data: D }, `${l[0].nome} paga.`);
+    }
     if (/^(me )?(lembr[ae]|lembrar)\b/.test(n)) return { fala: 'Lembrete é direto com a Siri, sem o Painel. Diga: E aí Siri, me lembre de. Ele aparece no tablet do mesmo jeito.' };
 
     /* perguntas, antes de tudo que grava */
     if (/^(o que|oque|qual|quais|quanto|quantos|quantas|como (esta|estao|ta|anda)|falta (algo|alguma|muit)|faltam|tem algo|tem alguma|tenho (algo|alguma|o que)|me (mostra|diz|fala)|(lista|liste|listar|mostra|mostre|mostrar) (o que|as|os|minhas|meu|tudo))\b/.test(n) || /\?\s*$/.test(frase)) {
+      if (dados.fin && /gast|dinheiro|saldo|receb|entrou|conta|sobr|\btenho no|banco|fatura|venc/.test(n)) return { fala: financas(n, dados.fin) };
       if (/gast|dinheiro|saldo|receb|conta/.test(n)) return { fala: 'Os valores das finanças ficam só no tablet. Por aqui eu só anoto.' };
       const am = /\bamanha\b/.test(n), alvo = tiraData(f, hoje) || D, p = tiraNome(f, projetos);
       const l = doProjeto(itens, p).filter(t => !t.feito && (alvo > D ? t.prazo === alvo : !t.prazo || t.prazo <= D)).sort(porPri);
@@ -314,6 +351,21 @@ const Comandos = (() => {
     return comTrab(`Em ${p.nome}: ${texto}${pri === '1' ? ', prioridade alta' : pri === '3' ? ', prioridade baixa' : ''}${prazo === D ? '' : ', para ' + falaDia(prazo, hoje)}.${quant ? ` Sobe de ${passo} em ${passo}.` : ''}`);
   }
 
+  /** Eventos do Calendário no formato do tablet. Um evento de vários dias aparece em cada dia. */
+  function agenda(evs) {
+    const l = [];
+    for (const e of evs) {
+      if (!e.startDate || !e.endDate) continue;
+      const fim = new Date(Math.max(+e.startDate, +e.endDate - 1)), hm = d => `${p2(d.getHours())}:${p2(d.getMinutes())}`;
+      for (let d = mais(e.startDate, 0), k = 0; d <= fim && k < 9; d = mais(d, 1), k++) {
+        if (d < mais(new Date(), 0) || d >= mais(new Date(), 8)) { k--; if (d >= mais(new Date(), 8)) break; continue; }
+        const um = dia(d) === dia(e.startDate), so = um && dia(fim) === dia(d);
+        l.push({ dia: dia(d), texto: String(e.title || 'Compromisso').slice(0, 120), ini: e.isAllDay || !um ? '' : hm(e.startDate), fim: e.isAllDay || !so ? '' : hm(e.endDate), local: String(e.location || '').split('\n')[0].slice(0, 80) });
+      }
+    }
+    return l.sort((a, b) => (a.dia + a.ini).localeCompare(b.dia + b.ini)).slice(0, 80);
+  }
+
   async function executar(frase, amb) {
     const ler = async a => {
       const r = await amb.pedir('GET', a);
@@ -328,6 +380,23 @@ const Comandos = (() => {
       if (r.status === 409 || r.status === 422) return false; // o tablet gravou no mesmo instante
       throw new Error(`O GitHub respondeu ${r.status}.`);
     };
+    // Agenda do iPhone: só no Scriptable, que é quem consegue ler o Calendário
+    if (typeof CalendarEvent !== 'undefined' && typeof Keychain !== 'undefined') {
+      const pediu = /^(sincroniz|atualiz)\w*( a)?( agenda| tudo| painel| calendario)?$|^(ligar|mandar|enviar) (a |minha )?agenda$/.test(plano(String(frase)).replace(/[.!?]+$/, '').trim());
+      const K = 'painel-agenda', antes = Keychain.contains(K) ? +Keychain.get(K) : 0;
+      if (pediu || (antes && Date.now() - antes > 3 * 36e5)) {
+        try {
+          const itens = agenda(await CalendarEvent.between(mais(new Date(), 0), mais(new Date(), 8), []));
+          for (let k = 0; ; k++) {
+            const a = await ler('agenda.json');
+            if (await gravar('agenda.json', a.sha, { v: 1, em: Date.now(), itens })) break;
+            if (k > 2) throw new Error('O painel estava ocupado. Tente de novo.');
+          }
+          Keychain.set(K, String(Date.now()));
+          if (pediu) return itens.length ? `Agenda no tablet: ${itens.length} ${itens.length === 1 ? 'compromisso' : 'compromissos'} até ${falaDia(dia(mais(new Date(), 7)), mais(new Date(), 0))}.` : 'Agenda no tablet, sem compromissos nos próximos 7 dias.';
+        } catch (e) { if (pediu) throw e; }
+      }
+    }
     const [nomes, ultimo] = [(await ler('nomes.json')).dados, amb.lembrar()];
     for (let k = 0; k < 4; k++) {
       const t = await ler('trabalho.json'), r = interpretar(frase, { trab: t.dados, nomes, ultimo });
@@ -341,6 +410,6 @@ const Comandos = (() => {
     }
     throw new Error('O painel estava ocupado. Tente de novo.');
   }
-  return { interpretar, executar };
+  return { interpretar, executar, agenda, valor: reais };
 })();
 if (typeof module !== 'undefined') module.exports = Comandos;
