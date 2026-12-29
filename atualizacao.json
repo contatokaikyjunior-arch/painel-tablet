@@ -1,8 +1,8 @@
 {
- "telas": 29,
- "sha256": "29d63d856785658f6c7ac0907c5c05d740f73bb073e09f6dead6c4323449b4d6",
- "apk": 117,
- "apkSha256": "684df80c6f3f2ba07699bfb60508ce41467ca1933e29a58ac527d304e6f9675f",
+ "telas": 30,
+ "sha256": "a78338bc07e3e2ace69d85106dca49cd8d7e8aabe114484ffd692dcd9c388bb8",
+ "apk": 118,
+ "apkSha256": "e16e6c9269db6e819463ffeb14e48ddb854e79f75adb1b76b791429fe8050cde",
  "minimo": 101,
- "notas": "Abre sempre o WhatsApp completo e avisa quando o tablet está desconectado"
+ "notas": "Responda também as conversas que você já viu"
 }
